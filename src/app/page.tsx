@@ -33,11 +33,12 @@ export default function Home() {
       {/* 1. Wordmark intro that flies into the header */}
       <HeroIntro />
 
-      {/* 2. Feature hero */}
-      <section className="jaali-dark grid md:min-h-[calc(100svh-6rem)] md:grid-cols-2">
+      {/* 2. Feature hero — pulled up so it slides over the intro while the logo flies into the header
+            (no empty gap). It sits under the intro's transparent overlay layer, above its background. */}
+      <section className="jaali-dark relative z-10 -mt-[100svh] grid rounded-t-3xl shadow-[0_-30px_60px_-30px_rgba(16,44,48,0.5)] md:min-h-[calc(100svh-6rem)] md:grid-cols-2">
         <div className="flex flex-col justify-center px-6 py-16 md:px-12 lg:px-20">
           <p className="eyebrow">New Season · {site.city}</p>
-          <SplitReveal as="h1" className="mt-5 font-serif text-5xl leading-[1.05] text-ivory lg:text-7xl">
+          <SplitReveal as="h2" className="mt-5 font-serif text-5xl leading-[1.05] text-ivory lg:text-7xl">
             Heritage, in <em className="text-gold">modern grace.</em>
           </SplitReveal>
           <p className="mt-6 max-w-md leading-relaxed text-ivory/75">{site.description}</p>
