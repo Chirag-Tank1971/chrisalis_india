@@ -1,0 +1,124 @@
+// Catalogue data.
+// Pieces with `images` come from Chrisalis campaign photos; names and
+// descriptions are written from the photos. PRICES ARE PLACEHOLDERS.
+// Pieces without images are placeholders to keep every category populated.
+// Images live in /public/products/ — set `images: ["/products/xyz.jpg"]`.
+
+export type Category = {
+  slug: string;
+  name: string;
+  blurb: string;
+  tags: string[];
+  image?: string;
+};
+
+export type Designer = {
+  slug: string;
+  name: string;
+  note: string;
+  image?: string;
+};
+
+export type Edit = {
+  slug: string;
+  title: string;
+  subtitle: string;
+  image: string;
+  href: string;
+};
+
+export type Product = {
+  slug: string;
+  name: string;
+  category: string; // Category slug
+  designer?: string; // Designer slug, when known
+  price: number; // INR — placeholder
+  fabric: string;
+  description: string;
+  colours: string[];
+  sizes: string[];
+  images: string[];
+  isNew?: boolean;
+};
+
+export const categories: Category[] = [
+  { slug: "lehengas", name: "Lehengas", blurb: "Bridal and festive lehengas, hand-embellished.", tags: ["Bridal", "Heirloom", "Festive"] },
+  { slug: "sarees", name: "Sarees & Drapes", blurb: "Handwoven classics and modern pre-draped sarees.", tags: ["Handwoven", "Pre-draped", "Modern"], image: "/edits/modern-drapes.jpg" },
+  { slug: "suits", name: "Suits & Kurta Sets", blurb: "Festive kurta sets, shararas and anarkalis.", tags: ["Festive", "Trousseau", "Embroidered"], image: "/edits/festive-edit.jpg" },
+  { slug: "kurtis", name: "Kurtis & Everyday", blurb: "Everyday elegance in block prints and chikankari.", tags: ["Everyday", "Block print", "Chikankari"] },
+  { slug: "indo-western", name: "Kaftans & Indo-Western", blurb: "Cape kaftans, drape sets and contemporary silhouettes.", tags: ["Contemporary", "Fluid", "Statement"], image: "/products/crimson-kaftan.jpg" },
+  { slug: "accessories", name: "Jewellery & Bags", blurb: "Statement jewellery, potlis and handbags.", tags: ["Kundan", "Potlis", "Handbags"] },
+];
+
+// Seasonal campaigns from the Chrisalis Instagram.
+export const edits: Edit[] = [
+  { slug: "festive", title: "The Festive Edit", subtitle: "Outfits for celebrations & trousseau", image: "/edits/festive-edit.jpg", href: "/shop/suits" },
+  { slug: "drapes", title: "Modern Drapes", subtitle: "The saree, reimagined", image: "/edits/modern-drapes.jpg", href: "/shop/sarees" },
+  { slug: "heritage", title: "Heritage in Modern Grace", subtitle: "Hand embroidery meets the drape", image: "/edits/heritage-modern-grace.jpg", href: "/shop/indo-western" },
+];
+
+// Designers Chrisalis has hosted (pop-ups and collaborations seen on Instagram).
+// TODO(client): add the full list of labels stocked in store.
+export const designers: Designer[] = [
+  { slug: "shivan-narresh", name: "Shivan & Narresh", note: "Shivan & Narresh × Chrisalis showcase", image: "/events/shivan-narresh.jpg" },
+  { slug: "shantanu-nikhil", name: "Shantanu & Nikhil", note: "Shantanu & Nikhil × Chrisalis showcase", image: "/events/shantanu-nikhil.jpg" },
+  { slug: "papa-dont-preach", name: "Papa Don't Preach by Shubhika", note: "Papa Don't Preach × Chrisalis, curated by Envelop", image: "/events/papa-dont-preach.jpg" },
+  { slug: "house-of-ksara", name: "House of Ksara", note: "Kolkata's bestselling label — pop-up at Chrisalis" },
+];
+
+const S = ["XS", "S", "M", "L", "XL", "XXL"];
+const FREE = ["Free size"];
+const MTO = ["Made to measure"];
+
+export const products: Product[] = [
+  // ——— Pieces from Chrisalis campaign photography ———
+  {
+    slug: "crimson-cape-kaftan-set", name: "Crimson Cape Kaftan Set", category: "indo-western", price: 42000,
+    fabric: "Textured crinkle silk", colours: ["Crimson"], sizes: S, isNew: true,
+    images: ["/products/crimson-kaftan.jpg", "/products/kaftan-duo.jpg"],
+    description: "A fluid cape kaftan with a gold cutwork yoke, beaded tassel drops and a sequin-edged hem, worn over matching palazzos.",
+  },
+  {
+    slug: "emerald-cape-kaftan-set", name: "Emerald Cape Kaftan Set", category: "indo-western", price: 42000,
+    fabric: "Textured crinkle silk", colours: ["Emerald"], sizes: S, isNew: true,
+    images: ["/products/emerald-kaftan.jpg", "/products/kaftan-duo.jpg"],
+    description: "The cape kaftan in deep emerald — a hand-embroidered gold yoke, tasselled ties and wide palazzos.",
+  },
+  {
+    slug: "embroidered-vest-drape-set", name: "Embroidered Vest & Drape Skirt", category: "indo-western", price: 56000,
+    fabric: "Satin drape with hand-embroidered vest", colours: ["Sapphire", "Emerald"], sizes: S, isNew: true,
+    images: ["/edits/heritage-modern-grace.jpg", "/products/sapphire-emerald-drape.jpg"],
+    description: "A cropped vest worked in resham, sequins and pearl fringing over a fluid draped skirt — heritage craft in a modern silhouette.",
+  },
+  {
+    slug: "bronze-metallic-drape-saree", name: "Bronze Metallic Drape Saree", category: "sarees", price: 64000,
+    fabric: "Metallic tissue with beaded blouse", colours: ["Bronze"], sizes: S, isNew: true,
+    images: ["/edits/modern-drapes.jpg"],
+    description: "A pre-draped saree in liquid metallic tissue, paired with a sculptural hand-beaded blouse.",
+  },
+  {
+    slug: "festive-embroidered-kurta-set", name: "Festive Embroidered Kurta Set", category: "suits", price: 28500,
+    fabric: "Silk with organza dupatta", colours: ["Rani pink", "Mustard", "Midnight navy"], sizes: S, isNew: true,
+    images: ["/edits/festive-edit.jpg"],
+    description: "Short kurta with hand-embroidered yoke and scalloped hem, salwar and a sheer embroidered organza dupatta — in three festive shades.",
+  },
+
+  // ——— Placeholders: replace with real stock + photos ———
+  { slug: "zardozi-bridal-lehenga", name: "Zardozi Bridal Lehenga", category: "lehengas", price: 245000, fabric: "Raw silk with net dupatta", colours: ["Ruby red"], sizes: MTO, images: [], description: "A heirloom bridal lehenga worked in zardozi and dabka with a scalloped net dupatta." },
+  { slug: "organza-gota-lehenga", name: "Organza Gota Lehenga", category: "lehengas", price: 86000, fabric: "Organza", colours: ["Blush pink", "Ivory"], sizes: S, images: [], description: "Featherlight organza with gota patti florals for mehendi and sangeet." },
+  { slug: "banarasi-katan-saree", name: "Banarasi Katan Silk Saree", category: "sarees", price: 38500, fabric: "Pure katan silk", colours: ["Teal", "Gold"], sizes: FREE, images: [], description: "Handwoven with real zari buttis and a heavy pallu." },
+  { slug: "wine-sharara-set", name: "Sharara Set", category: "suits", price: 27500, fabric: "Silk blend", colours: ["Wine"], sizes: S, images: [], description: "Short kurta, flared sharara and an organza dupatta with mirror detailing." },
+  { slug: "block-print-kurta", name: "Block Print Kurta", category: "kurtis", price: 4200, fabric: "Cotton", colours: ["Indigo", "Rust"], sizes: S, images: [], description: "Hand block printed with natural dyes." },
+  { slug: "chikankari-kurta-set", name: "Chikankari Kurta Set", category: "kurtis", price: 8900, fabric: "Cotton voile", colours: ["White", "Lilac"], sizes: S, images: [], description: "Chikankari kurta with straight pants." },
+  { slug: "kundan-choker-set", name: "Kundan Choker Set", category: "accessories", price: 29000, fabric: "Gold-plated silver, kundan", colours: ["Gold"], sizes: FREE, images: [], description: "Choker with matching earrings and maang tikka." },
+  { slug: "embroidered-potli", name: "Embroidered Velvet Potli", category: "accessories", price: 3800, fabric: "Velvet", colours: ["Teal", "Maroon"], sizes: FREE, images: [], description: "Hand-embroidered potli with a pearl-strung handle." },
+];
+
+export const getCategory = (slug: string) => categories.find((c) => c.slug === slug);
+export const getDesigner = (slug?: string) => (slug ? designers.find((d) => d.slug === slug) : undefined);
+export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
+export const productsIn = (category: string) => products.filter((p) => p.category === category);
+
+export function formatINR(amount: number) {
+  return new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(amount);
+}

@@ -1,26 +1,90 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand colours taken from the Chrisalis logo: deep teal + antique gold */
+  --ivory: #faf6f0;
+  --sand: #f1e8dc;
+  --ink: #1b2326;
+  --brand: #1c4549;
+  --brand-deep: #102c30;
+  --gold: #b0844a;
+  --muted: #66625c;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ivory: var(--ivory);
+  --color-sand: var(--sand);
+  --color-ink: var(--ink);
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-gold: var(--gold);
+  --color-muted: var(--muted);
+  --font-serif: var(--font-cormorant);
+  --font-sans: var(--font-jost);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--ivory);
+  color: var(--ink);
+}
+
+::selection {
+  background: var(--brand);
+  color: var(--ivory);
+}
+
+/* Small caps eyebrow label used above headings */
+.eyebrow {
+  font-family: var(--font-jost);
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* Jaali-inspired lattice used on image placeholders and bands */
+.jaali {
+  background-color: var(--sand);
+  background-image:
+    radial-gradient(circle at 50% 50%, transparent 38%, rgba(176, 141, 87, 0.18) 39%, rgba(176, 141, 87, 0.18) 41%, transparent 42%),
+    radial-gradient(circle at 0 0, transparent 38%, rgba(176, 141, 87, 0.18) 39%, rgba(176, 141, 87, 0.18) 41%, transparent 42%);
+  background-size: 44px 44px;
+}
+
+.jaali-dark {
+  background-color: var(--brand-deep);
+  background-image:
+    radial-gradient(circle at 50% 50%, transparent 38%, rgba(176, 141, 87, 0.16) 39%, rgba(176, 141, 87, 0.16) 41%, transparent 42%),
+    radial-gradient(circle at 0 0, transparent 38%, rgba(176, 141, 87, 0.16) 39%, rgba(176, 141, 87, 0.16) 41%, transparent 42%);
+  background-size: 44px 44px;
+}
+
+/* Split headings stay hidden until SplitText has measured lines (no flash). */
+@media (prefers-reduced-motion: no-preference) {
+  .split-reveal { visibility: hidden; }
+}
+
+/* On the homepage the header logo waits for the hero wordmark to fly into it. */
+.header-logo { transition: opacity 0.4s ease; }
+html[data-intro="1"] .header-logo { opacity: 0; pointer-events: none; }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee { animation: none; }
+  html { scroll-behavior: auto; }
 }
