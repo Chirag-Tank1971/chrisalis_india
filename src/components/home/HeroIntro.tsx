@@ -35,10 +35,12 @@ export function HeroIntro() {
         const logo = () => document.querySelector(".header-logo")!.getBoundingClientRect();
         html.dataset.intro = "1";
 
-        // entrance
+        // Entrance animates INNER elements (.hero-float-in, .hero-in, wordmark letters); the scroll
+        // timeline below animates OUTER wrappers (.hero-float, .hero-out, .hero-mark). Keeping them on
+        // separate layers means scrolling back to the top always restores everything fully.
         gsap
           .timeline({ defaults: { ease: "power4.out" } })
-          .from(".hero-float", { autoAlpha: 0, y: 60, scale: 0.85, duration: 1.4, stagger: 0.12 })
+          .from(".hero-float-in", { autoAlpha: 0, y: 60, scale: 0.85, duration: 1.4, stagger: 0.12 })
           .from(".hero-mark .wm-letter", { yPercent: 45, autoAlpha: 0, duration: 1.3, stagger: 0.06 }, 0.2)
           .fromTo(
             ".hero-mark .wm-swash",
@@ -47,7 +49,7 @@ export function HeroIntro() {
             "-=0.9",
           )
           .from(".hero-mark .wm-dot", { scale: 0, y: -30, duration: 0.8, stagger: 0.15, ease: "back.out(3)" }, "-=0.6")
-          .from(".hero-fade", { autoAlpha: 0, y: 18, duration: 1, stagger: 0.1 }, "-=1.1");
+          .from(".hero-in", { autoAlpha: 0, y: 18, duration: 1, stagger: 0.1 }, "-=1.1");
 
         // scroll: photos drift out, copy fades, wordmark flies into the header
         const tl = gsap.timeline({
@@ -71,24 +73,32 @@ export function HeroIntro() {
           },
         });
 
-        tl.to(".hero-fade", { autoAlpha: 0, y: -30, duration: 0.22 }, 0);
+        // Explicit start values (fromTo) so a refresh mid-scroll can never record a faded state as "start".
+        tl.fromTo(".hero-out", { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -30, duration: 0.22, immediateRender: false }, 0);
         gsap.utils.toArray<HTMLElement>(".hero-float").forEach((el) => {
           const dir = Number(el.dataset.dir);
-          tl.to(el, { xPercent: dir * 70, yPercent: -25, autoAlpha: 0, ease: "power1.in", duration: 0.45 }, 0);
+          tl.fromTo(
+            el,
+            { xPercent: 0, yPercent: 0, autoAlpha: 1 },
+            { xPercent: dir * 70, yPercent: -25, autoAlpha: 0, ease: "power1.in", duration: 0.45, immediateRender: false },
+            0,
+          );
         });
-        tl.to(
+        tl.fromTo(
           mark,
+          { scale: 1, y: 0 },
           {
             scale: () => logo().width / mark.offsetWidth,
             // sticky stage sits at top:0 while pinned, so offsetTop is the mark's viewport position
             y: () => logo().top + logo().height / 2 - (mark.offsetTop + mark.offsetHeight / 2),
             ease: "power2.inOut",
             duration: 0.72,
+            immediateRender: false,
           },
           0,
         )
           // land, crossfade with the header logo, and be gone well before the stage unpins
-          .to(mark, { autoAlpha: 0, duration: 0.1, ease: "none" }, 0.73)
+          .fromTo(mark, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.1, ease: "none", immediateRender: false }, 0.73)
           .set({}, {}, 1);
 
         return () => {
@@ -111,21 +121,24 @@ export function HeroIntro() {
       <div className="pointer-events-none sticky top-0 z-50 flex h-svh flex-col items-center justify-center overflow-hidden px-5 pt-40 pb-28 md:pt-0">
         {floats.map((f) => (
           <div key={f.src} data-dir={f.dir} className={`hero-float absolute ${f.pos}`}>
-            <div className={`relative aspect-[3/4] overflow-hidden rounded-lg shadow-[0_30px_60px_-25px_rgba(16,44,48,0.55)] ring-4 ring-ivory ${f.rot}`}>
+            <div className={`hero-float-in relative aspect-[3/4] overflow-hidden rounded-lg shadow-[0_30px_60px_-25px_rgba(16,44,48,0.55)] ring-4 ring-ivory ${f.rot}`}>
               <Image src={f.src} alt={f.alt} fill preload sizes="(min-width: 768px) 15vw, 26vw" className="object-cover object-top" />
             </div>
           </div>
         ))}
 
-        <p className="hero-fade eyebrow mb-4 text-center">Multi-designer store · {site.city} · Since {site.since}</p>
+        <div className="hero-out">
+          <p className="hero-in eyebrow mb-4 text-center">Multi-designer store · {site.city} · Since {site.since}</p>
+        </div>
 
         <Wordmark className="hero-mark text-[16vw] will-change-transform md:text-[min(9.5vw,15vh)]" />
 
-        <h1 id="hero-heading" className="hero-fade mt-1 max-w-2xl text-center font-serif text-2xl leading-snug text-ink md:text-4xl">
+        <div className="hero-out flex flex-col items-center">
+        <h1 id="hero-heading" className="hero-in mt-1 max-w-2xl text-center font-serif text-2xl leading-snug text-ink md:text-4xl">
           India&apos;s finest designer wear, <em className="text-brand">curated under one roof in Jaipur.</em>
         </h1>
 
-        <p className="hero-fade mt-4 flex flex-wrap justify-center gap-x-3 gap-y-1 text-[0.68rem] tracking-[0.25em] text-muted uppercase">
+        <p className="hero-in mt-4 flex flex-wrap justify-center gap-x-3 gap-y-1 text-[0.68rem] tracking-[0.25em] text-muted uppercase">
           {categoriesLine.map((c, i) => (
             <span key={c} className="flex items-center gap-3">
               {i > 0 && <span className="text-gold" aria-hidden>✦</span>}
@@ -134,7 +147,7 @@ export function HeroIntro() {
           ))}
         </p>
 
-        <div className="hero-fade pointer-events-auto mt-6 flex flex-wrap justify-center gap-3">
+        <div className="hero-in pointer-events-auto mt-6 flex flex-wrap justify-center gap-3">
           <Link href="/shop" className="rounded-md bg-brand px-7 py-4 text-xs tracking-[0.25em] text-ivory uppercase transition hover:bg-brand-deep">
             Explore the collection
           </Link>
@@ -147,10 +160,13 @@ export function HeroIntro() {
             Book an appointment
           </a>
         </div>
+        </div>
 
-        <div className="hero-fade absolute bottom-[calc(7rem+0.5rem)] hidden flex-col items-center gap-2 text-[0.6rem] tracking-[0.3em] text-muted uppercase md:flex">
-          Scroll
-          <span className="h-8 w-px animate-pulse bg-gold" />
+        <div className="hero-out absolute bottom-[calc(7rem+0.5rem)] hidden md:block">
+          <div className="hero-in flex flex-col items-center gap-2 text-[0.6rem] tracking-[0.3em] text-muted uppercase">
+            Scroll
+            <span className="h-8 w-px animate-pulse bg-gold" />
+          </div>
         </div>
       </div>
     </section>

@@ -42,12 +42,12 @@ export type Product = {
 };
 
 export const categories: Category[] = [
-  { slug: "lehengas", name: "Lehengas", blurb: "Bridal and festive lehengas, hand-embellished.", tags: ["Bridal", "Heirloom", "Festive"] },
+  { slug: "lehengas", name: "Lehengas", blurb: "Bridal and festive lehengas, hand-embellished.", tags: ["Bridal", "Heirloom", "Festive"], image: "/categories/lehengas.jpg" },
   { slug: "sarees", name: "Sarees & Drapes", blurb: "Handwoven classics and modern pre-draped sarees.", tags: ["Handwoven", "Pre-draped", "Modern"], image: "/edits/modern-drapes.jpg" },
   { slug: "suits", name: "Suits & Kurta Sets", blurb: "Festive kurta sets, shararas and anarkalis.", tags: ["Festive", "Trousseau", "Embroidered"], image: "/edits/festive-edit.jpg" },
-  { slug: "kurtis", name: "Kurtis & Everyday", blurb: "Everyday elegance in block prints and chikankari.", tags: ["Everyday", "Block print", "Chikankari"] },
+  { slug: "kurtis", name: "Kurtis & Everyday", blurb: "Everyday elegance in block prints and chikankari.", tags: ["Everyday", "Block print", "Chikankari"], image: "/categories/kurtis.jpg" },
   { slug: "indo-western", name: "Kaftans & Indo-Western", blurb: "Cape kaftans, drape sets and contemporary silhouettes.", tags: ["Contemporary", "Fluid", "Statement"], image: "/products/crimson-kaftan.jpg" },
-  { slug: "accessories", name: "Jewellery & Bags", blurb: "Statement jewellery, potlis and handbags.", tags: ["Kundan", "Potlis", "Handbags"] },
+  { slug: "accessories", name: "Jewellery & Bags", blurb: "Statement jewellery, potlis and handbags.", tags: ["Kundan", "Potlis", "Handbags"], image: "/categories/accessories.jpg" },
 ];
 
 // Seasonal campaigns from the Chrisalis Instagram.
@@ -63,7 +63,7 @@ export const designers: Designer[] = [
   { slug: "shivan-narresh", name: "Shivan & Narresh", note: "Shivan & Narresh × Chrisalis showcase", image: "/events/shivan-narresh.jpg" },
   { slug: "shantanu-nikhil", name: "Shantanu & Nikhil", note: "Shantanu & Nikhil × Chrisalis showcase", image: "/events/shantanu-nikhil.jpg" },
   { slug: "papa-dont-preach", name: "Papa Don't Preach by Shubhika", note: "Papa Don't Preach × Chrisalis, curated by Envelop", image: "/events/papa-dont-preach.jpg" },
-  { slug: "house-of-ksara", name: "House of Ksara", note: "Kolkata's bestselling label — pop-up at Chrisalis" },
+  { slug: "house-of-ksara", name: "House of Ksara", note: "Kolkata's bestselling label — pop-up at Chrisalis", image: "/designers/house-of-ksara.jpg" },
 ];
 
 const S = ["XS", "S", "M", "L", "XL", "XXL"];
@@ -104,14 +104,16 @@ export const products: Product[] = [
   },
 
   // ——— Placeholders: replace with real stock + photos ———
-  { slug: "zardozi-bridal-lehenga", name: "Zardozi Bridal Lehenga", category: "lehengas", price: 245000, fabric: "Raw silk with net dupatta", colours: ["Ruby red"], sizes: MTO, images: [], description: "A heirloom bridal lehenga worked in zardozi and dabka with a scalloped net dupatta." },
-  { slug: "organza-gota-lehenga", name: "Organza Gota Lehenga", category: "lehengas", price: 86000, fabric: "Organza", colours: ["Blush pink", "Ivory"], sizes: S, images: [], description: "Featherlight organza with gota patti florals for mehendi and sangeet." },
-  { slug: "banarasi-katan-saree", name: "Banarasi Katan Silk Saree", category: "sarees", price: 38500, fabric: "Pure katan silk", colours: ["Teal", "Gold"], sizes: FREE, images: [], description: "Handwoven with real zari buttis and a heavy pallu." },
-  { slug: "wine-sharara-set", name: "Sharara Set", category: "suits", price: 27500, fabric: "Silk blend", colours: ["Wine"], sizes: S, images: [], description: "Short kurta, flared sharara and an organza dupatta with mirror detailing." },
-  { slug: "block-print-kurta", name: "Block Print Kurta", category: "kurtis", price: 4200, fabric: "Cotton", colours: ["Indigo", "Rust"], sizes: S, images: [], description: "Hand block printed with natural dyes." },
-  { slug: "chikankari-kurta-set", name: "Chikankari Kurta Set", category: "kurtis", price: 8900, fabric: "Cotton voile", colours: ["White", "Lilac"], sizes: S, images: [], description: "Chikankari kurta with straight pants." },
-  { slug: "kundan-choker-set", name: "Kundan Choker Set", category: "accessories", price: 29000, fabric: "Gold-plated silver, kundan", colours: ["Gold"], sizes: FREE, images: [], description: "Choker with matching earrings and maang tikka." },
-  { slug: "embroidered-potli", name: "Embroidered Velvet Potli", category: "accessories", price: 3800, fabric: "Velvet", colours: ["Teal", "Maroon"], sizes: FREE, images: [], description: "Hand-embroidered potli with a pearl-strung handle." },
+  // ——— Representative pieces: photos are free-licence stock from Pexels (commercial use OK, no
+  //     attribution required). Replace with Chrisalis's own stock + photography before launch. ———
+  { slug: "zardozi-bridal-lehenga", name: "Zardozi Bridal Lehenga", category: "lehengas", price: 245000, fabric: "Raw silk with net dupatta", colours: ["Ruby red"], sizes: MTO, images: ["/products/lehenga-bridal-1.jpg", "/products/lehenga-bridal-2.jpg"], description: "A heirloom bridal lehenga worked in zardozi and dabka, with a sheer embroidered dupatta." },
+  { slug: "organza-gota-lehenga", name: "Organza Gota Lehenga", category: "lehengas", price: 86000, fabric: "Organza", colours: ["Rani pink"], sizes: S, images: ["/products/lehenga-organza-1.jpg", "/products/lehenga-organza-2.jpg"], description: "Featherlight organza with all-over gota and sequin florals — made for mehendi and sangeet." },
+  { slug: "banarasi-katan-saree", name: "Banarasi Silk Saree", category: "sarees", price: 38500, fabric: "Pure silk with zari weave", colours: ["Coral gold"], sizes: FREE, images: ["/products/saree-banarasi-1.jpg", "/products/saree-banarasi-2.jpg"], description: "Handwoven Banarasi silk with a gold zari body and a rich woven pallu." },
+  { slug: "wine-sharara-set", name: "Embroidered Sharara Set", category: "suits", price: 27500, fabric: "Georgette with sequin embroidery", colours: ["Mint", "Black"], sizes: S, images: ["/products/sharara-mint.jpg", "/products/sharara-black.jpg", "/products/sharara-mint-2.jpg"], description: "Straight kurta with sequin buttis, flared sharara and a matching embroidered dupatta." },
+  { slug: "block-print-kurta", name: "Block Print Kurta Set", category: "kurtis", price: 4200, fabric: "Cotton", colours: ["Mustard"], sizes: S, images: ["/products/kurta-blockprint-1.jpg", "/products/kurta-blockprint-2.jpg"], description: "Hand block-printed cotton kurta with contrast pants — an easy everyday classic." },
+  { slug: "chikankari-kurta-set", name: "Chikankari Kurta Set", category: "kurtis", price: 8900, fabric: "Cotton voile", colours: ["White"], sizes: S, images: ["/products/kurta-chikankari-1.jpg", "/products/kurta-chikankari-2.jpg"], description: "Lucknowi chikankari kurta with straight pants, hand-embroidered in white-on-white." },
+  { slug: "kundan-choker-set", name: "Kundan Necklace Set", category: "accessories", price: 29000, fabric: "Gold-plated, kundan with bead drops", colours: ["Gold & teal"], sizes: FREE, images: ["/products/jewel-kundan-1.jpg", "/products/jewel-kundan-2.jpg"], description: "Kundan necklace with teal bead drops, matching earrings and maang tikka." },
+  { slug: "embroidered-potli", name: "Embroidered Clutch", category: "accessories", price: 3800, fabric: "Hand-embroidered fabric", colours: ["Black & gold"], sizes: FREE, images: ["/products/bag-clutch.jpg"], description: "A hand-embroidered evening clutch in black and antique gold." },
 ];
 
 export const getCategory = (slug: string) => categories.find((c) => c.slug === slug);
