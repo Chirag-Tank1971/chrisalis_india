@@ -13,8 +13,8 @@ export const site = {
   address: ["Goyal House, 24, Ajmer Road", "Jaipur, Rajasthan", "India"],
 
   // TODO(client): confirm phone, WhatsApp and hours
-  phone: "+91 00000 00000",
-  whatsapp: "910000000000", // digits only, country code first
+  phone: "+91 97841 78781",
+  whatsapp: "919784178781", // digits only, country code first
   email: "hello@chrisalisindia.com",
   hours: "Mon – Sun · 11:00 am – 8:30 pm",
   openHours: { open: "11:00", close: "20:30" }, // 24h, Jaipur time — drives the live "Open now" label
