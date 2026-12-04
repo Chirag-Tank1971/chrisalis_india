@@ -8,13 +8,15 @@ export const site = {
   description:
     "Chrisalis is one of Jaipur's first multi-designer stores — a curation of the finest Indian labels in lehengas, sarees, suits, kurtis, gowns and accessories.",
   since: 2005,
+  // Public address of the live site — used for WhatsApp link previews and social share cards.
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://chrisalis-india.vercel.app",
   city: "Jaipur",
 
   address: ["Goyal House, 24, Ajmer Road", "Jaipur, Rajasthan", "India"],
 
   // TODO(client): confirm phone, WhatsApp and hours
-  phone: "+91 97841 78781",
-  whatsapp: "919784178781", // digits only, country code first
+  phone: "+91 63675 83182",
+  whatsapp: "916367583182", // digits only, country code first
   email: "hello@chrisalisindia.com",
   hours: "Mon – Sun · 11:00 am – 8:30 pm",
   openHours: { open: "11:00", close: "20:30" }, // 24h, Jaipur time — drives the live "Open now" label

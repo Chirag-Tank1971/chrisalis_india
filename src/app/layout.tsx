@@ -20,6 +20,14 @@ const jost = Jost({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  openGraph: {
+    siteName: site.fullName,
+    type: "website",
+    locale: "en_IN",
+    images: [{ url: "/share/site.jpg", width: 1200, height: 630, alt: site.fullName }],
+  },
+  twitter: { card: "summary_large_image" },
   title: {
     default: `${site.fullName} — Multi-Designer Store, Jaipur`,
     template: `%s · ${site.fullName}`,

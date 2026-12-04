@@ -3,13 +3,14 @@
 import { useState } from "react";
 import { whatsappLink } from "@/lib/site";
 
-type Props = { name: string; price: string; colours: string[]; sizes: string[]; swatchImages?: string[] };
+type Props = { name: string; price: string; colours: string[]; sizes: string[]; swatchImages?: string[]; url: string };
 
-export function ProductActions({ name, price, colours, sizes, swatchImages = [] }: Props) {
+export function ProductActions({ name, price, colours, sizes, swatchImages = [], url }: Props) {
   const [colour, setColour] = useState(colours[0]);
   const [size, setSize] = useState(sizes[0]);
 
-  const message = `Hello Chrisalis, I'm interested in the ${name} (${price}) — colour: ${colour}, size: ${size}. Is it available?`;
+  // The product link makes WhatsApp show a preview card with the product photo, name and price.
+  const message = `Hello Chrisalis, I'm interested in the ${name} (${price}).\nColour: ${colour} · Size: ${size}\nIs it available?\n\n${url}`;
   const enquire = whatsappLink(message);
 
   return (
@@ -66,7 +67,7 @@ export function ProductActions({ name, price, colours, sizes, swatchImages = [] 
           <span>{price}</span>
         </a>
         <a
-          href={whatsappLink(`Hello Chrisalis, I'd like to book a store appointment to see the ${name}.`)}
+          href={whatsappLink(`Hello Chrisalis, I'd like to book a store appointment to see the ${name}.\n\n${url}`)}
           target="_blank"
           rel="noopener noreferrer"
           className="flex items-center justify-between rounded-md border border-brand px-6 py-4 text-xs tracking-[0.25em] text-brand uppercase transition hover:bg-brand hover:text-ivory"
