@@ -22,14 +22,28 @@ export function DesignerStack({ designers }: { designers: Designer[] }) {
       mm.add(MOTION_OK, () => {
         const cards = gsap.utils.toArray<HTMLElement>(".stack-card");
         cards.forEach((card, i) => {
+          // the photo eases in as the card arrives (transform only — GPU-cheap)
+          gsap.fromTo(
+            card.querySelector(".stack-img"),
+            { scale: 1.12 },
+            { scale: 1, ease: "none", immediateRender: false, scrollTrigger: { trigger: card, start: "top bottom", end: "top 25%", scrub: 0.6 } },
+          );
+
           const next = cards[i + 1];
           if (!next) return;
-          gsap.to(card.querySelector(".stack-inner"), {
-            scale: 0.9,
-            filter: "brightness(0.65)",
-            ease: "none",
-            scrollTrigger: { trigger: next, start: "top bottom", end: "top 20%", scrub: true },
-          });
+          // As the next card slides over, this one recedes slightly and a light shade fades in.
+          // Only transform + opacity are animated (no CSS filter), so it stays smooth.
+          const recede = { trigger: next, start: "top 80%", end: "top top+=120", scrub: 0.6 };
+          gsap.fromTo(
+            card.querySelector(".stack-inner"),
+            { scale: 1 },
+            { scale: 0.94, ease: "none", immediateRender: false, scrollTrigger: recede },
+          );
+          gsap.fromTo(
+            card.querySelector(".stack-shade"),
+            { opacity: 0 },
+            { opacity: 0.35, ease: "none", immediateRender: false, scrollTrigger: recede },
+          );
         });
       });
       return () => mm.revert();
@@ -44,7 +58,8 @@ export function DesignerStack({ designers }: { designers: Designer[] }) {
         const [first, ...rest] = d.name.split(" ");
         return (
           <article key={d.slug} className="stack-card sticky mb-6" style={{ top: `calc(5.5rem + ${i * 14}px)` }}>
-            <div className={`stack-inner relative min-h-[82svh] origin-top overflow-hidden rounded-2xl ${p.bg}`}>
+            <div className={`stack-inner relative min-h-[82svh] origin-top overflow-hidden rounded-2xl will-change-transform ${p.bg}`}>
+              <div className="stack-shade pointer-events-none absolute inset-0 z-20 bg-ink opacity-0" aria-hidden />
               <div className={`flex justify-between px-6 pt-6 text-[0.7rem] tracking-[0.22em] uppercase md:px-10 md:pt-8 ${p.meta}`}>
                 <span>Designer showcase</span>
                 <span>× Chrisalis</span>
@@ -57,7 +72,7 @@ export function DesignerStack({ designers }: { designers: Designer[] }) {
 
               {d.image ? (
                 <div className="relative z-10 mx-auto -mt-[4vw] aspect-[4/5] w-[62%] max-w-sm overflow-hidden rounded-xl shadow-2xl md:w-[26%]">
-                  <Image src={d.image} alt={`${d.name} showcase at Chrisalis`} fill sizes="(min-width: 768px) 26vw, 62vw" className="object-cover" />
+                  <Image src={d.image} alt={`${d.name} showcase at Chrisalis`} fill sizes="(min-width: 768px) 26vw, 62vw" className="stack-img object-cover will-change-transform" />
                 </div>
               ) : (
                 <div className="jaali relative z-10 mx-auto -mt-[4vw] flex aspect-[4/5] w-[62%] max-w-sm items-center justify-center rounded-xl md:w-[26%]">
